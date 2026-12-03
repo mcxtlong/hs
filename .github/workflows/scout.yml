@@ -1,11 +1,7 @@
 name: hsb-scout
 
-# 每天两轮侦察：北京 01:00 / 02:00（Actions cron 用 UTC）。
-# 夏令时主峰北京 01:00，冬令时主峰北京 02:00，两轮兜底。
+# 触发方式：仅 workflow_dispatch，由外部 Cloudflare Worker 定时唤醒；已关闭 GitHub schedule 定时兜底。
 on:
-  schedule:
-    - cron: '0 17 * * *'   # 北京 01:00
-    - cron: '0 18 * * *'   # 北京 02:00
   workflow_dispatch:
 
 permissions:
